@@ -1,0 +1,190 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #2563eb;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .navigation {
+            margin-top: 40px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .nav-card {
+            display: block;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+        }
+
+        .nav-card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .nav-card p {
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Library Management System</h1>
+    <p>Manage Books, Students and Book Issues</p>
+</header>
+
+<div class="container">
+
+    <h2>Dashboard Overview</h2>
+
+    <!-- DASHBOARD STATISTICS -->
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Books</h3>
+            <p>{{ total_books }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Issued Books</h3>
+            <p>{{ issued_books }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Unpaid Fines</h3>
+            <p>{{ unpaid_fines }}</p>
+        </div>
+
+    </div>
+
+    <!-- MANAGEMENT NAVIGATION -->
+    <div class="navigation">
+
+        <h2>Library Management</h2>
+
+        <div class="nav-grid">
+
+            <!-- BOOKS MANAGEMENT -->
+            <a href="{{ url_for('books') }}" class="nav-card">
+                <h3>Books Management</h3>
+                <p>Add, search, view and delete books.</p>
+            </a>
+
+            <!-- STUDENTS MANAGEMENT -->
+            <a href="{{ url_for('students') }}" class="nav-card">
+                <h3>Students Management</h3>
+                <p>Add, search, view and delete students.</p>
+            </a>
+
+            <!-- BOOK ISSUE AND RETURN -->
+            <a href="{{ url_for('issues') }}" class="nav-card">
+                <h3>Book Issue & Return</h3>
+                <p>Issue books, return books and manage fines.</p>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    Library Management System | DBMS Project
+</footer>
+
+</body>
+</html>

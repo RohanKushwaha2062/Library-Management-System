@@ -1,0 +1,240 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Issue and Return</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            width: 92%;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .return-btn {
+            background: #16a34a;
+        }
+
+        .message {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 95%;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <div class="card">
+        <h2>Issue a Book</h2>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('issues') }}">
+
+            <div class="form-grid">
+
+                <select name="student_id" required>
+                    <option value="">Select Student</option>
+                    {% for student in students %}
+                        <option value="{{ student.student_id }}">
+                            {{ student.name }} ({{ student.usn }})
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select name="book_id" required>
+                    <option value="">Select Book</option>
+                    {% for book in books %}
+                        <option value="{{ book.book_id }}">
+                            {{ book.title }} (Available: {{ book.quantity }})
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <input type="date" name="issue_date" required>
+
+                <input type="date" name="due_date" required>
+
+            </div>
+
+            <br>
+            <button type="submit">Issue Book</button>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Book Issue Records</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Issue ID</th>
+                        <th>Student</th>
+                        <th>USN</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for issue in issues %}
+                    <tr>
+                        <td>{{ issue.issue_id }}</td>
+                        <td>{{ issue.name }}</td>
+                        <td>{{ issue.usn }}</td>
+                        <td>{{ issue.title }}</td>
+                        <td>{{ issue.issue_date }}</td>
+                        <td>{{ issue.due_date }}</td>
+                        <td>{{ issue.return_date or '-' }}</td>
+                        <td class="status">{{ issue.status }}</td>
+                        <td>
+                            {% if issue.amount is not none %}
+                                ₹{{ issue.amount }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ issue.payment_status or '-' }}</td>
+                        <td>
+                            {% if issue.status == 'Issued' %}
+                            <form method="POST"
+                                  action="{{ url_for('return_book', issue_id=issue.issue_id) }}">
+                                <button type="submit" class="return-btn">
+                                    Return
+                                </button>
+                            </form>
+                            {% else %}
+                                Returned
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="11">No issue records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
